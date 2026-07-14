@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "LevelTest";
-    [SerializeField] private string settingsSceneName = "LevelTest";
+    [SerializeField] private string settingsSceneName = "SettingsMenu";
     
     [SerializeField] private AudioClip menuMusic;
     

@@ -3755,7 +3755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsPanel
   resolutionDropdown: {fileID: 1186608967}
   qualityDropdown: {fileID: 401152345}
-  fullscreenToggle: {fileID: 0}
+  fullscreenToggle: {fileID: 1220240210}
   musicSlider: {fileID: 1143846346}
   soundEffectsSlider: {fileID: 1348660548}
 --- !u!1001 &1539511426
