@@ -29,6 +29,7 @@ public class PauseMenu : MonoBehaviour
         pauseAction.action.Disable();
 
         Time.timeScale = 1f;
+        isPaused = false;
     }
     
     public void BackToMainMenu()
