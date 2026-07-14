@@ -1,22 +1,89 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    public void BackToMainMenu()
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private InputActionReference pauseAction;
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
+    private bool isPaused;
+
+    private void Awake()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
+
+        pausePanel.SetActive(false);
+        CursorController.Hide();
+    }
+    
+    private void OnEnable()
+    {
+        pauseAction.action.performed += OnPausePerformed;
+        pauseAction.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        pauseAction.action.performed -= OnPausePerformed;
+        pauseAction.action.Disable();
+
+        Time.timeScale = 1f;
+    }
+    
+    public void BackToMainMenu()
+    {
+        isPaused = false;
+
+        Time.timeScale = 1f;
+
+        CursorController.Show();
+
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 
     public void Resume()
     {
+        isPaused = false;
+
+        pausePanel.SetActive(false);
+        
         Time.timeScale = 1f;
+
+        CursorController.Hide();
     }
 
     public void RestartLevel()
     {
+        isPaused = false;
+
         Time.timeScale = 1f;
+
+        CursorController.Hide();
+
         SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void Pause()
+    {
+        isPaused = true;
+        
+        pausePanel.SetActive(true);
+
+        Time.timeScale = 0f;
+
+        CursorController.Show();
+    }
+
+    private void OnPausePerformed(InputAction.CallbackContext context)
+    {
+        if(isPaused)
+        {
+            Resume();
+        }
+        else
+        {
+            Pause();
+        }
     }
 }

@@ -3,12 +3,22 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public AudioClip menuMusic;
+    [SerializeField] private string gameSceneName = "LevelTest";
+    [SerializeField] private string settingsSceneName = "LevelTest";
+    
+    [SerializeField] private AudioClip menuMusic;
+    
+    private void OnEnable()
+    {
+        Time.timeScale = 1f;
+
+        CursorController.Show();
+    }
     
     private void Start()
     {
         // Замена трека на музыку главного меню + проверка, чтобы не перезапускать музыку
-        if(AudioSettings.instance.musicAudio.clip != menuMusic)
+        if(AudioSettings.instance != null && AudioSettings.instance.musicAudio.clip != menuMusic)
         {
             AudioSettings.instance.musicAudio.clip = menuMusic;
             AudioSettings.instance.musicAudio.Play();
@@ -17,12 +27,14 @@ public class MainMenu : MonoBehaviour
     
     public void StartGame()
     {
-        SceneManager.LoadSceneAsync("LevelTest");
+        CursorController.Hide();
+        SceneManager.LoadSceneAsync(gameSceneName);
     }
 
     public void OpenSettingsMenu()
     {
-        SceneManager.LoadScene("SettingsMenu");
+        CursorController.Show();
+        SceneManager.LoadScene(settingsSceneName);
     }
 
     public void ExitGame()
