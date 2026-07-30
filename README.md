@@ -15,7 +15,7 @@
 
 <p align="center">Main menu, Settings menu, Pause menu</p>
 
-<img src="Screenshots/MainMenu.png" width="33%"> <img src="Screenshots/SettingsMenu.png" width="33%"> <img src="Screenshots/PauseMenu.png" width="33%">
+<img src="Screenshots/MainMenu.png" width="30%"> <img src="Screenshots/SettingsMenu.png" width="30%"> <img src="Screenshots/PauseMenu.png" width="30%">
 
 ## Використані технології
 
